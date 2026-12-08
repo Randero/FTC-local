@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@source "../views";
+@source "../../app";
+
+/* `dark:` utilities and the dark colour set below switch on with the "dark" class on <html>.
+   The clinic opens in dark mode by default; the choice is remembered per computer (see public/theme-init.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: the Fusaha system. Brand blue, a light sidebar, big soft cards and calm shadows. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* the school's own name: a refined serif, as on a formal letterhead */
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9eaff;
+  --color-brand-200: #b9d7ff;
+  --color-brand-300: #8bbdfb;
+  --color-brand-400: #4f93ee;
+  --color-brand-500: #2a78d6;
+  --color-brand-600: #1f65bd;
+  --color-brand-700: #1b529a;
+  --color-brand-800: #1a437c;
+
+  /* the dark blue used on the sign-in page */
+  --color-ink-900: #071a33;
+  --color-ink-800: #0b2447;
+  --color-ink-700: #12315e;
+
+  --color-page: #f5f7fb;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 0 0 1px rgb(15 23 42 / 0.045), 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.07);
+  --shadow-pop: 0 12px 44px rgb(15 23 42 / 0.16);
+  --shadow-brand: 0 6px 16px -4px rgb(31 101 189 / 0.45);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+:root {
+  --text: #1e293b;
+  --surface: #ffffff;
+  --chart-grid: #e8edf3;
+  --chart-text: #64748b;
+  --chart-ring: #ffffff;
+  --chart-track: #eef2f7;
+  --chart-blue: #2a78d6;
+  --chart-teal: #0d9488;
+  --chart-amber: #d97706;
+  --chart-rose: #e11d48;
+  --chart-violet: #7c3aed;
+  --chart-green: #059669;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[x-cloak] { display: none !important; }
+
+.font-display { font-family: var(--font-display); }
+.font-serif { font-family: var(--font-serif); }
+
+/* Nice, unobtrusive scrollbars */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb, #cbd5e1) transparent;
+}
+
+/* Gentle entrance for page content */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.28s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(239 68 68 / 0.45); }
+  70% { box-shadow: 0 0 0 10px rgb(239 68 68 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(239 68 68 / 0); }
+}
+.pulse-ring { animation: pulse-ring 2s infinite; }
+
+/* ---------------------------------------------------------------- components */
+@layer components {
+  .tbl { @apply w-full text-left text-sm; }
+  .tbl thead th { @apply whitespace-nowrap border-b border-slate-200 bg-slate-50/70 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .tbl tbody tr { @apply border-b border-slate-100 transition-colors last:border-0; }
+  .tbl tbody tr:hover { @apply bg-slate-50/70; }
+  .tbl td { @apply px-4 py-3 align-middle text-slate-700; }
+  .tbl-compact td { @apply py-2; }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  textarea.input { @apply min-h-[5rem] leading-relaxed; }
+  select.input { @apply pr-8; }
+
+  .link { @apply font-medium text-brand-600 hover:text-brand-700; }
+
+  /* Print layout */
+  .paper { @apply mx-auto bg-white text-slate-900; }
+}
+
+/* ------------------------------------------------------------------ dark theme
+   Same layout, other colours. Neutral greys are swapped through the colour variables the utilities already read,
+   coloured tints (blue, green, amber, red, violet) become soft translucent washes, and the few text colours that
+   would be too dark on a dark page are lifted. Paper printouts always stay light. */
+html.dark {
+  --color-page: #0a1120;
+  --surface: #111b2e;
+  --text: #dde4ee;
+  --scroll-thumb: #31425f;
+  --chart-grid: #22314b;
+  --chart-text: #93a3bc;
+  --chart-ring: #111b2e;
+  --chart-track: #1c2a44;
+  --chart-blue: #5b9cf0;
+  --chart-teal: #2dd4bf;
+  --chart-amber: #fbbf24;
+  --chart-rose: #fb7185;
+  --chart-violet: #a78bfa;
+  --chart-green: #34d399;
+
+  --color-slate-50: #172338;
+  --color-slate-100: #1c2a44;
+  --color-slate-200: #26364f;
+  --color-slate-300: #34476a;
+  --color-slate-400: #7b8ca7;
+  --color-slate-500: #93a3bc;
+  --color-slate-600: #b0bdd0;
+  --color-slate-700: #c9d3e1;
+  --color-slate-800: #dde4ee;
+  --color-slate-900: #eef2f8;
+  --color-slate-950: #f8fafc;
+
+  --color-brand-50: rgb(42 120 214 / 0.14);
+  --color-brand-100: rgb(42 120 214 / 0.22);
+  --color-brand-200: rgb(42 120 214 / 0.34);
+  --color-emerald-50: rgb(16 185 129 / 0.14);
+  --color-emerald-100: rgb(16 185 129 / 0.22);
+  --color-amber-50: rgb(245 158 11 / 0.14);
+  --color-amber-100: rgb(245 158 11 / 0.22);
+  --color-red-50: rgb(239 68 68 / 0.14);
+  --color-red-100: rgb(239 68 68 / 0.24);
+  --color-red-200: rgb(239 68 68 / 0.34);
+  --color-violet-50: rgb(139 92 246 / 0.16);
+  --color-violet-100: rgb(139 92 246 / 0.24);
+  --color-rose-50: rgb(244 63 94 / 0.14);
+  --color-sky-50: rgb(14 165 233 / 0.14);
+  --color-teal-50: rgb(20 184 166 / 0.14);
+
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 12px 44px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+html.dark .bg-white,
+html.dark [class*="bg-white/9"],
+html.dark [class*="bg-white/8"] { background-color: var(--surface); }
+html.dark [class*="bg-page/"] { background-color: color-mix(in srgb, var(--color-page) 88%, transparent); }
+html.dark .keep-white { background-color: #fff; }
+html.dark .text-brand-500 { color: #5b9cf0; }
+html.dark .text-brand-600 { color: #7db3f6; }
+html.dark .text-brand-700 { color: #8fbdf8; }
+html.dark .text-brand-800, html.dark .hover\:text-brand-800:hover, html.dark .hover\:text-brand-700:hover { color: #b3d0fa; }
+html.dark .text-emerald-500, html.dark .text-emerald-600 { color: #34d399; }
+html.dark .text-emerald-700, html.dark .hover\:text-emerald-700:hover { color: #6ee7b7; }
+html.dark .text-emerald-800 { color: #a7f3d0; }
+html.dark .text-emerald-900 { color: #d1fae5; }
+html.dark .text-amber-500, html.dark .text-amber-600 { color: #fbbf24; }
+html.dark .text-amber-700 { color: #fcd34d; }
+html.dark .text-amber-800 { color: #fde68a; }
+html.dark .text-red-500, html.dark .text-red-600, html.dark .hover\:text-red-600:hover { color: #f87171; }
+html.dark .text-red-700 { color: #fca5a5; }
+html.dark .text-red-800 { color: #fecaca; }
+html.dark .text-red-900 { color: #fee2e2; }
+html.dark .text-violet-600 { color: #a78bfa; }
+html.dark .text-violet-700 { color: #c4b5fd; }
+html.dark .text-violet-800 { color: #ddd6fe; }
+html.dark .text-rose-600 { color: #fb7185; }
+html.dark .text-sky-600, html.dark .text-sky-700 { color: #7dd3fc; }
+html.dark .text-teal-600, html.dark .text-teal-700 { color: #5eead4; }
+html.dark input::placeholder, html.dark textarea::placeholder { color: #6b7d99; }
+html.dark select option { background: var(--surface); color: var(--text); }
+/* component classes built with @apply bypass the .bg-white override, so set their dark colours here */
+html.dark .input { background-color: var(--surface); color: var(--text); }
+html.dark .input:disabled { background-color: var(--color-slate-50); }
+
+/* Printouts (excuse slips, referral letters, health cards, prescriptions, reports) are always black on white */
+@media print {
+  .no-print { display: none !important; }
+  html, html.dark, body { background: #fff !important; color: #000 !important; }
+  html.dark { color-scheme: light; --text: #000; --surface: #fff; }
+  .paper { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+}
+html.dark .paper { --surface: #fff; --text: #0f172a; --color-slate-50: #f8fafc; --color-slate-100: #f1f5f9; --color-slate-200: #e2e8f0; --color-slate-300: #cbd5e1; --color-slate-400: #94a3b8; --color-slate-500: #64748b; --color-slate-600: #475569; --color-slate-700: #334155; --color-slate-800: #1e293b; --color-slate-900: #0f172a; background: #fff; color: #0f172a; }
+
+
+/* ---------------------------------------------------------------- printed documents */
+.lh { margin-bottom: 1rem; }
+.lh-bar { height: 7px; background: linear-gradient(90deg, #0b2447, #12315e 45%, #1f65bd); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lh-gold { height: 2px; margin-top: 2px; background: linear-gradient(90deg, #b8893b, #e3c474 50%, #b8893b); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lh-row { display: flex; align-items: center; gap: 1.1rem; padding: .85rem 0 .75rem; }
+.lh-crest { flex: none; width: 27mm; height: 27mm; padding: 1.2mm; border-radius: 9999px; border: 1.5px solid #12315e; box-shadow: 0 0 0 2.2px #fff, 0 0 0 3.4px #b8893b; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.lh-crest img, .lh-crest svg { width: 100%; height: 100%; object-fit: contain; border-radius: 9999px; }
+.lh-id { flex: 1; min-width: 0; text-align: center; }
+.lh-id h1 { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.15; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #0b2447; }
+.lh-motto { margin-top: 3px; font-family: var(--font-serif); font-size: .86rem; font-style: italic; color: #6b5420; }
+.lh-orn { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .4rem auto .35rem; max-width: 62%; }
+.lh-orn span { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #b8893b); }
+.lh-orn span:last-child { background: linear-gradient(270deg, transparent, #b8893b); }
+.lh-orn i { width: 6px; height: 6px; transform: rotate(45deg); background: #b8893b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lh-addr { font-size: .76rem; color: #1e293b; }
+.lh-contact { margin-top: 2px; font-size: .72rem; color: #475569; }
+.lh-contact span + span::before { content: "•"; margin: 0 .55rem; color: #b8893b; }
+.lh-qr { flex: none; width: 27mm; text-align: center; }
+.lh-qr img { display: block; width: 24mm; height: 24mm; margin: 0 auto; padding: 1mm; border: 1px solid #cbd5e1; background: #fff; }
+.lh-qr p { margin-top: 2px; font-size: 6.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #12315e; }
+.lh-qr b { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 6.5px; font-weight: 600; letter-spacing: .04em; color: #475569; }
+.lh-unit { border-top: 1.5px solid #0b2447; border-bottom: 1.5px solid #0b2447; outline: 1px solid #0b2447; outline-offset: 2px; background: #f1f6fd; padding: .3rem 0; margin: 0 2px; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lh-unit span { font-size: .68rem; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; color: #12315e; }
+
+/* faint school crest behind every page: makes photocopies and forgeries easy to spot */
+.wm { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; opacity: .05; pointer-events: none; overflow: hidden; }
+.wm img, .wm svg { width: 110mm; height: 110mm; object-fit: contain; }
+.paper > :not(.wm):not(.doc-foot) { position: relative; z-index: 1; }
+@media print { .wm { position: fixed; } }
+
+.doc-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: 1.1rem 0 1rem; padding-bottom: .55rem; border-bottom: 1px solid #cbd5e1; }
+.doc-title h2 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0f172a; }
+.doc-sub { margin-top: 3px; font-size: .78rem; color: #64748b; }
+.doc-meta { flex: none; text-align: right; font-size: .72rem; color: #475569; line-height: 1.55; }
+.doc-meta div { display: flex; justify-content: flex-end; gap: .5rem; }
+.doc-meta dt { color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; font-size: .62rem; align-self: center; }
+.doc-meta dd { font-weight: 700; color: #0f172a; }
+
+.doc-foot { display: flex; align-items: flex-end; line-height: 1.45; justify-content: space-between; gap: 1rem; margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: .4rem; font-size: 9px; color: #64748b; }
+@media print { .doc-foot { position: fixed; left: 0; right: 0; bottom: -14mm; margin: 0; background: #fff; } }
+
+/* report tables on paper */
+.rp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(32mm, 1fr)); border: 1px solid #cbd5e1; margin-bottom: 1.1rem; }
+.rp-stat { padding: .5rem .7rem; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+.rp-stat p:first-child { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+.rp-stat p:last-child { margin-top: 1px; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #12315e; font-variant-numeric: tabular-nums; }
+.rp-sec { margin-bottom: 1.3rem; }
+.rp-sec h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .35rem; padding-left: .55rem; border-left: 4px solid #1f65bd; font-size: .95rem; font-weight: 700; color: #12315e; }
+.rp-sec h3 small { font-size: .68rem; font-weight: 500; color: #94a3b8; }
+.rp-note { margin-bottom: .35rem; font-size: .74rem; color: #64748b; }
+.rp-table { width: 100%; border-collapse: collapse; font-size: .74rem; }
+.rp-table thead { display: table-header-group; }
+.rp-table th { padding: .38rem .5rem; border: 1px solid #12315e; background: #12315e; color: #fff; text-align: left; font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rp-table td { padding: .32rem .5rem; border: 1px solid #dbe3ee; vertical-align: top; overflow-wrap: anywhere; }
+.rp-table tbody tr:nth-child(even) td { background: #f5f8fc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rp-table tr { break-inside: avoid; }
+.rp-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.rp-table .nw { white-space: nowrap; }
+.rp-empty { padding: 1rem; text-align: center; color: #94a3b8; }
+
+/* sections inside forms and letters */
+.doc-h3 { margin-bottom: .3rem; padding-bottom: .2rem; border-bottom: 1px solid #cbd5e1; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1b529a; }
+.doc-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; font-size: .7rem; color: #64748b; }
+.doc-sign > div { border-top: 1px solid #64748b; padding-top: .3rem; }

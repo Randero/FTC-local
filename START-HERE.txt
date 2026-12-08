@@ -1,0 +1,11 @@
+SCHOOL CLINIC MANAGEMENT SYSTEM  -  installation package
+
+1. Read docs\DEPLOYMENT.md (open it in Notepad). It lists every requirement and every step,
+   starting from installing WampServer.
+2. Short version, after WampServer (PHP 8.3 or newer, MySQL) is installed and green:
+     a) put this folder at C:\Clinic
+     b) copy .env.example to .env and fill in the CLINIC_* lines
+     c) double-click scripts\setup.bat
+     d) double-click scripts\autostart-on.bat
+     e) double-click the "School Clinic" icon on the desktop
+3. Teaching the nurses from another town: docs\TRAINING.md
